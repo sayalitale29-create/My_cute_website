@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Will You Be My Boyfriend?</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Patrick Hand', cursive;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb, #a1c4fd);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      color: #fff;
+      position: relative;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 50px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 2.8em;
+      margin-bottom: 30px;
+      text-shadow: 2px 2px 8px #ff6f91;
+    }
+
+    button {
+      padding: 18px 40px;
+      font-size: 1.5em;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      background-color: #ff6f91;
+      color: white;
+      transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 15px rgba(255,111,145,0.6);
+    }
+
+    button:hover {
+      transform: scale(1.3) rotate(-5deg);
+      background-color: #ff4f70;
+      box-shadow: 0 0 25px rgba(255,111,145,1);
+    }
+
+    #response {
+      margin-top: 25px;
+      font-size: 1.8em;
+      font-weight: bold;
+      color: #fff;
+      animation: pop 0.5s ease forwards;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.1); opacity: 0; }
+      50% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    /* Floating hearts */
+    .heart, .sparkle {
+      position: absolute;
+      font-size: 24px;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .heart {
+      color: #ff6f91;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-700px) scale(1.5); opacity: 0; }
+    }
+
+    .sparkle {
+      color: #fff;
+      font-size: 16px;
+      opacity: 0.8;
+      animation: sparkleAnim linear infinite;
+    }
+
+    @keyframes sparkleAnim {
+      0% { transform: scale(0.5) translateY(0); opacity: 0; }
+      50% { transform: scale(1.2) translateY(-300px); opacity: 1; }
+      100% { transform: scale(0.5) translateY(-600px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Will you be my boyfriend? 💖</h1>
+    <button id="yesBtn">Yes! 🥰</button>
+    <div id="response"></div>
+  </div>
+
+  <!-- Soft romantic music -->
+  <audio id="music" src="https://www.bensound.com/bensound-music/bensound-sweet.mp3" autoplay loop></audio>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const response = document.getElementById('response');
+    const music = document.getElementById('music');
+
+    yesBtn.addEventListener('click', () => {
+      response.textContent = "Yay! I'm so happy! 💖✨ I love you forever! 🥰";
+      yesBtn.style.display = 'none';
+      createHearts(50);
+      createSparkles(50);
+    });
+
+    function createHearts(num) {
+      for (let i = 0; i < num; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.fontSize = 20 + Math.random() * 30 + 'px';
+        heart.style.animationDuration = 3 + Math.random() * 3 + 's';
+        heart.textContent = '💖';
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+      }
+    }
+
+    function createSparkles(num) {
+      for (let i = 0; i < num; i++) {
+        const sparkle = document.createElement('div');
+        sparkle.classList.add('sparkle');
+        sparkle.style.left = Math.random() * window.innerWidth + 'px';
+        sparkle.style.fontSize = 10 + Math.random() * 20 + 'px';
+        sparkle.style.animationDuration = 2 + Math.random() * 3 + 's';
+        sparkle.textContent = '✨';
+        document.body.appendChild(sparkle);
+
+        setTimeout(() => sparkle.remove(), 6000);
+      }
+    }
+
+    // Create floating hearts randomly all the time
+    setInterval(() => {
+      createHearts(2);
+      createSparkles(3);
+    }, 500);
+  </script>
+</body>
+</html>
